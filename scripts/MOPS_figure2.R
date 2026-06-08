@@ -6,8 +6,10 @@ pdf("plots/MOPS_Fig2.pdf", width = 8, height = 6.5)
 pageCreate(showGuides = FALSE, width = 7.75, height = 6)
 
 #scatter plot of cell type specific loops-----
-#plot A--------
+#plot A-C--------
 plotText("A", x= 0.1, y = 0.1, fontface = "bold")
+plotText("B", x= 2.9, y = 0.1, fontface = "bold")
+plotText("C", x= 5.4, y = 0.1, fontface = "bold")
 # hic example of just HEK nha9 loop----
 
 nha9_loops <- readRDS("data/HEK_HCT_nha9loops.rds")
@@ -63,7 +65,7 @@ HCT_bw <- readBigwig(
 median(HCT_bw$score)
 max(HCT_bw$score)
 
-plotSignal(params = p, 
+hek_track <- plotSignal(params = p, 
            y = ".05b",
            data = nha9,
            height = .1, 
@@ -72,6 +74,11 @@ plotSignal(params = p,
            label = "NHA9", 
            range = c(0,250),
            fontsize = 6)
+plotText(paste0(250, "-"),  
+         x = as.numeric(hek_track$x) + as.numeric(hek_track$width) - .1,
+         y = as.numeric(hek_track$y),
+         fontsize = 4)
+
 
 hct_hic <- plotHicRectangle(
   params = p,
@@ -79,7 +86,7 @@ hct_hic <- plotHicRectangle(
   y = p$y + p$height + .2,
   data = HCT
 )
-plotSignal(params = p, 
+hct_track <- plotSignal(params = p, 
            y = ".05b",
            data = nha9_hct, 
            height = .1, 
@@ -88,6 +95,11 @@ plotSignal(params = p,
            label = "NHA9",
            range = c(0,250),
            fontsize = 6)
+plotText(paste0(250, "-"),  
+         x = as.numeric(hct_track$x) + as.numeric(hct_track$width) - .1,
+         y = as.numeric(hct_track$y),
+         fontsize = 4)
+
 plotGenes(
   params = p,
   height = 0.3,
@@ -99,7 +111,7 @@ plotGenomeLabel(
   params = p,
   length = p$width,
   y = "0.01b",
-  scale = "Kb",
+  scale = "bp",
   fontsize = 4
 )
 annoHeatmapLegend(
@@ -140,9 +152,9 @@ annoPixels(hct_hic, nha9_loops[37], type = "arrow")
 p <- pgParams(assembly = "hg38",
               
               ## Region
-              chrom = seqnames1(nha9_loops)[169],
-              chromstart = start1(nha9_loops)[169] - 100e3,
-              chromend = end2(nha9_loops)[169] + 100e3,
+              chrom = seqnames1(nha9_loops)[168],
+              chromstart = start1(nha9_loops)[168] - 100e3,
+              chromend = end2(nha9_loops)[168] + 100e3,
               
               ## Hi-C parameters
               resolution = 10e3,
@@ -183,7 +195,7 @@ HCT_bw <- readBigwig(
 median(HCT_bw$score)
 max(HCT_bw$score)
 
-plotSignal(params = p, 
+hek_track <- plotSignal(params = p, 
            y = ".05b",
            data = nha9,
            height = .1, 
@@ -193,13 +205,18 @@ plotSignal(params = p,
            range = c(0,130),
            fontsize = 6)
 
+plotText(paste0(130, "-"),  
+         x = as.numeric(hek_track$x) + as.numeric(hek_track$width) - .1,
+         y = as.numeric(hek_track$y),
+         fontsize = 4)
+
 hct_hic <- plotHicRectangle(
   params = p,
   zrange = c(0, 100),
   y = p$y + p$height + .2,
   data = HCT
 )
-plotSignal(params = p, 
+hct_track <- plotSignal(params = p, 
            y = ".05b",
            data = nha9_hct, 
            height = .1, 
@@ -208,6 +225,12 @@ plotSignal(params = p,
            label = "NHA9",
            range = c(0,130),
            fontsize = 6)
+
+plotText(paste0(130, "-"),  
+         x = as.numeric(hct_track$x) + as.numeric(hct_track$width) - .1,
+         y = as.numeric(hct_track$y),
+         fontsize = 4)
+
 plotGenes(
   params = p,
   height = 0.3,
@@ -219,7 +242,7 @@ plotGenomeLabel(
   params = p,
   length = p$width,
   y = "0.01b",
-  scale = "Kb",
+  scale = "bp",
   fontsize = 4
 )
 annoHeatmapLegend(
@@ -253,16 +276,16 @@ plotText("HCT",
          just = c("top","left"),
          fontsize = 8)
 
-annoPixels(hek_hic, nha9_loops[169], type = "arrow")
-annoPixels(hct_hic, nha9_loops[169], type = "arrow")
+annoPixels(hek_hic, nha9_loops[168], type = "arrow")
+annoPixels(hct_hic, nha9_loops[168], type = "arrow")
 
 # hic example of shared; ----
 p <- pgParams(assembly = "hg38",
               
               ## Region
-              chrom = seqnames1(nha9_loops)[187],
-              chromstart = start1(nha9_loops)[187] - 100e3,
-              chromend = end2(nha9_loops)[187] + 100e3,
+              chrom = seqnames1(nha9_loops)[186],
+              chromstart = start1(nha9_loops)[186] - 100e3,
+              chromend = end2(nha9_loops)[186] + 100e3,
               
               ## Hi-C parameters
               resolution = 10e3,
@@ -303,7 +326,7 @@ HCT_bw <- readBigwig(
 median(HCT_bw$score)
 max(HCT_bw$score)
 
-plotSignal(params = p, 
+hek_track <- plotSignal(params = p, 
            y = ".05b",
            data = nha9,
            height = .1, 
@@ -313,13 +336,19 @@ plotSignal(params = p,
            range = c(0,900),
            fontsize = 6)
 
+plotText(paste0(900, "-"),  
+         x = as.numeric(hek_track$x) + as.numeric(hek_track$width) - .1,
+         y = as.numeric(hek_track$y),
+         fontsize = 4)
+
+
 hct_hic <- plotHicRectangle(
   params = p,
   zrange = c(0, 100),
   y = p$y + p$height + .2,
   data = HCT
 )
-plotSignal(params = p, 
+hct_track<- plotSignal(params = p, 
            y = ".05b",
            data = nha9_hct, 
            height = .1, 
@@ -328,6 +357,12 @@ plotSignal(params = p,
            label = "NHA9",
            range = c(0,300),
            fontsize = 6)
+
+plotText(paste0(300, "-"),  
+         x = as.numeric(hct_track$x) + as.numeric(hct_track$width) - .1,
+         y = as.numeric(hct_track$y),
+         fontsize = 4)
+
 plotGenes(
   params = p,
   height = 0.3,
@@ -339,7 +374,7 @@ plotGenomeLabel(
   params = p,
   length = p$width,
   y = "0.01b",
-  scale = "Kb",
+  scale = "bp",
   fontsize = 4
 )
 annoHeatmapLegend(
@@ -373,12 +408,12 @@ plotText("HCT",
          just = c("top","left"),
          fontsize = 8)
 
-annoPixels(hek_hic, nha9_loops[187], type = "arrow")
-annoPixels(hct_hic, nha9_loops[187], type = "arrow")
+annoPixels(hek_hic, nha9_loops[186], type = "arrow")
+annoPixels(hct_hic, nha9_loops[186], type = "arrow")
 
 
-#plot B ----
-plotText("B", x= .1, y = 3, fontface = "bold")
+#plot D ----
+plotText("D", x= .1, y = 3, fontface = "bold")
 ctcf_scatter <- readRDS("data/scatter_HEK_vs_HCT_loopEnrichment.RDS") 
 
 plotGG(ctcf_scatter, x = .5, y = 3, height = 2, width = 2, just = c("left", "top"))
@@ -396,12 +431,14 @@ plotGG(
 plotText("Loop Strength in HCTs", x = .3, y= 4, rot = 90, fontsize = 8)
 plotText("Loop Strength in HEKs", x = 1.5, y= 5.2, fontsize = 8)
 
+plotText("A", x = 1.7, y = 4.75, fontsize = 6, fontface = "bold", fontcolor = "red")
+plotText("B", x = .85, y = 3.45, fontsize = 6, fontface = "bold", fontcolor = "red")
+plotText("C", x = 2.5, y = 3.6, fontsize = 6, fontface = "bold", fontcolor = "red")
 
-
-#plot C----
+#plot E----
 box_anchors <- readRDS("data/nha9Enrichment_HEK_vs_HCT.rds")
 
-plotText("C", x= 2.75, y = 3, fontface = "bold")
+plotText("E", x= 2.75, y = 3, fontface = "bold")
 
 plotGG(box_anchors, x = 3, y = 3, height = 2, width = 2, just = c("left", "top"))
 plotGG(
@@ -414,14 +451,14 @@ plotGG(
   x = 2.8, y = 3, 
   width = 2, height = 2, just = c("left", "top")
 )
-plotText("NHA9 counts, log2(HEK/HCT)", x = 4 , y =5.2, just = "center", fontsize = 6)
+plotText("NHA9 counts, log2(HCT/HEK)", x = 4 , y =5.2, just = "center", fontsize = 6)
 plotText("Density", x = 2.7 , y =4, rot = 90, fontsize = 8)
 plotText("NHA9 Loop anchors in:", x= 4, y = 3, fontsize = 8)
 plotText("HEK", x= 3.7, y = 3.2, fontsize = 6, fontcolor = "#619CFF")
 plotText("HCT", x= 4.5, y = 3.15, fontsize = 6, fontcolor = "#F8766D")
-#plot D----
+#plot F----
 
-plotText("D", x= 5.25, y = 3, fontface = "bold")
+plotText("F", x= 5.25, y = 3, fontface = "bold")
 
 box_anchors <- readRDS("data/geneEnrichment_HEK_vs_HCT.rds")
   

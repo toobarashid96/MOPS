@@ -14,25 +14,9 @@ plotText("A", x= .1, y = .1, fontface = "bold")
 res_gg <- readRDS("data/allLoopctcfDegron_maPlot.RDS")
 plotGG(res_gg, x = .3, y = .3, height = 2.5, width = 2.5, just = c("left", "top"))
 
-#plotGG(
-#    plot = addYaxis(res_gg, "scatter"),
-#    x = 3.25, y = .2,
-#    width =1.5, height = 2, just = c("left", "top")
-#  )
-#  
-# plotGG(
-#   plot = addXaxis(res_gg),
-#   x = 5.75, y = .35,
-#   width =1.5, height = 2, just = c("left", "top")
-# )
-
-#plotText(x= 4.1,y = 2.4,label = "mean of normalized counts",just = "center", fontsize = 8)
-#plotText(x=3.2,y = 1.2,label = "Hi-C Contact log2FC (Auxin/DMSO)",rot = 90, fontsize = 8)
-
 plotText("CTCF Loops", x= 2, y = .3, fontsize = 6, fontcolor = "#619CFF", just = "left")
 plotText("NHA9 Loops", x= 2, y = .4, fontsize = 6, fontcolor = "#F8766D", just = "left")
 plotText("NHA9 Loops (Restricted)", x= 2, y = .5, fontsize = 6, fontcolor = "#B3D89C", just = "left")
-
 
 
 #plot B-----
@@ -43,7 +27,7 @@ plotGG(dens_gg, x = .75, y = 3.1, height = 1.75, width = 2, just = c("left", "to
 
 plotGG(
    plot = addYaxis(dens_gg, "density"),
-   x = .4, y = 3,
+   x = .25, y = 3,
    width =2, height = 1.75, just = c("left", "top")
  )
 
@@ -53,36 +37,11 @@ plotGG(
   width =2, height = 1.75, just = c("left", "top")
 )
 
-plotText(x= 1.75,y = 5.15,label = "Loop Length",just = "center", fontsize = 8)
-plotText(x=.3,y = 4,label = "Density",rot = 90, fontsize = 8)
+plotText(x= 1.75,y = 5.15,label = "Loop Length (Kb)",just = "center", fontsize = 8)
+plotText(x=.1,y = 4,label = "Density",rot = 90, fontsize = 8)
 
 plotText("NHA9 Loops", x= 1.15, y = 3.5, fontsize = 6, fontcolor = "#F8766D", just = "left")
 plotText("NHA9 Loops (Restricted)", x= 1.75, y = 4.25, fontsize = 6, fontcolor = "#B3D89C", just = "left")
-
-
-# #plot C-----
-# plotText("C", x= .1, y = 5.3, fontface = "bold")
-# bam_gg <- readRDS("data/gainedLoop_auxin_bamCounts_dens.rds")
-# 
-# plotGG(bam_gg, x = .75, y = 5.3, height = 1.75, width = 2, just = c("left", "top"))
-# 
-# plotGG(
-#   plot = addYaxis(bam_gg, "density"),
-#   x = .4, y = 5.2,
-#   width =2, height = 1.75, just = c("left", "top")
-# )
-# 
-# plotGG(
-#   plot = addXaxis(bam_gg),
-#   x = .75, y = 5.5,
-#   width =2, height = 1.75, just = c("left", "top")
-# )
-# 
-# plotText(x= 1.75,y = 7.3,label = "CTCF Reads within Loops",just = "center", fontsize = 8)
-# plotText(x=.3,y = 6.25,label = "Density",rot = 90, fontsize = 8)
-# 
-# plotText("NHA9 Loops", x= 1.15, y = 5.75, fontsize = 6, fontcolor = "#F8766D", just = "left")
-# plotText("NHA9 Loops (Restricted)", x= 1.65, y = 6.15, fontsize = 6, fontcolor = "#B3D89C", just = "left")
 
 
 # region showing gained NHA9 loop after -/+ auxin in the CTCF degron 
@@ -228,7 +187,7 @@ plotText("-CTCF -NHA9",
          just = c("top","left"),
          fontsize = 10)
 
-plotSignal(params = p, 
+nha9_track <- plotSignal(params = p, 
            y = ".1b",
            data = nha9_signal,
            height = .25, 
@@ -238,7 +197,7 @@ plotSignal(params = p,
            label = "NHA9",
            fontsize = 8)
 
-plotSignal(params = p, 
+ctcf_track <- plotSignal(params = p, 
            y = ".1b",
            data = ctcf_signal, 
            height = .25, 
@@ -246,6 +205,16 @@ plotSignal(params = p,
            fill = "darkblue",
            label = "CTCF",
            fontsize = 8)
+
+plotText(paste0(max(readBigwig(nha9_signal, params = p)$score), "-"),  
+         x = as.numeric(nha9_track$x) + as.numeric(nha9_track$width) - .1,
+         y = as.numeric(nha9_track$y),
+         fontsize = 4)
+plotText(paste0(round(max(readBigwig(ctcf_signal, params = p)$score), 0), "-"),  
+         x = as.numeric(ctcf_track$x) + as.numeric(ctcf_track$width) - .1,
+         y = as.numeric(ctcf_track$y),
+         fontsize = 4)
+
 
 plotGenes(
   params = p,
@@ -257,7 +226,7 @@ plotGenomeLabel(
   params = p,
   length = p$width,
   y = "0.1b",
-  scale = "Kb"
+  scale = "bp"
 )
 
 

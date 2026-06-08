@@ -83,7 +83,7 @@ plot_df <- data.frame(HEK_score = rowMedians(as.matrix(loop_enrich[, c(1,2)])),
 # dataframe_scores <- cbind(plot_df, loops_HEK_HCT)
 # View(dataframe_scores)
 
-highlight_points <- c(37, 169, 187)
+highlight_points <- c(37, 168, 186)
 plot_df$highlight <- ifelse(rownames(plot_df) %in% highlight_points, "Highlighted", "Normal")
 
 

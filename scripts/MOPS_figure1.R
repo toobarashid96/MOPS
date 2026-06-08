@@ -162,7 +162,7 @@ plotGenomeLabel(
   params = p,
   length = p$width,
   y = "0.1b",
-  scale = "Kb",
+  scale = "bp",
   fontsize = 8
 )
 
@@ -177,12 +177,6 @@ plotText("HCT116 + NHA9",
          y = nha9_hic$y, 
          just = c("top","left"),
          fontsize = 10)
-
-
-
-
-
-
 
 
 #panel B - MA plot  ------
@@ -218,7 +212,7 @@ plotText("33", x = 4.15, y = 1.5, fontcolor = "#619CFF", fontsize = 9)
 plotText("Lost Loops", x = 4, y = 1.6, fontcolor = "#619CFF", fontsize = 9)
 
 plotText(x=4.15,y = 2.3,label = "mean of normalized counts",just = "center", fontsize = 8)
-plotText(x=2.7,y = 1.1,label = "Hi-C Contact log2FC (+/- NHA9)",rot = 90, fontsize = 8)
+plotText(x=2.7,y = 1.1,label = "Hi-C Contact log2 (+/- NHA9)",rot = 90, fontsize = 8)
 
 
 library(mariner)
@@ -286,7 +280,7 @@ geneExp_wilcox <- readRDS("data/wilcox_geneExp_enrich_nha9_vs_ctcf_anchors.RDS")
   )
   
   plotSegments(x0 = 6.45, y0 = .1, x1 = 6.75, y1 = .1, linecolor = "gray")
-  plotText(signif(nha9_wilcox$p.value, 3), fontsize = 5,
+  plotText("p-val < 2.2 x 10^-16", fontsize = 5,
            x = 6.6, y = .05)
   plotText("CTCF", x= 6.2, y = .25, fontsize = 6, fontcolor = "#F8766D")
   plotText("NHA9", x= 7, y = .75, fontsize = 6, fontcolor = "#619CFF")
@@ -319,7 +313,7 @@ geneExp_wilcox <- readRDS("data/wilcox_geneExp_enrich_nha9_vs_ctcf_anchors.RDS")
   )
   
   plotSegments(x0 = 6.55, y0 = 1.5, x1 = 6.9, y1 = 1.5, linecolor = "gray")
-  plotText(signif(h3k_wilcox$p.value, 3), fontsize = 5,
+  plotText("p-val < 2.2 x 10^-16", fontsize = 5,
            x = 6.725, y = 1.45)
   plotText("CTCF", x= 6.28, y = 1.65, fontsize = 6, fontcolor = "#F8766D")
   plotText("NHA9", x= 7.25, y = 2.1, fontsize = 6, fontcolor = "#619CFF")
@@ -351,11 +345,11 @@ geneExp_wilcox <- readRDS("data/wilcox_geneExp_enrich_nha9_vs_ctcf_anchors.RDS")
   )
   
   plotSegments(x0 = 6.65, y0 = 2.88, x1 = 6.90, y1 = 2.88, linecolor = "gray")
-  plotText(signif(geneExp_wilcox$p.value, 3), fontsize = 5,
+  plotText("p-val < 8.3 x 10^-5", fontsize = 5,
            x = 6.79, y = 2.83)
   plotText("CTCF", x= 6.5, y = 3.05, fontsize = 6, fontcolor = "#F8766D")
   plotText("NHA9", x= 7.1, y = 3.55, fontsize = 6, fontcolor = "#619CFF")
 
-  plotText(x=6.75,y = 4.1,label = "Log2Fold Change of Genes at Anchors",just = "center", fontsize = 7)
+  plotText(x=6.75,y = 4.1,label = "RNA Log2 (+/- NHA9)",just = "center", fontsize = 7)
   plotText(x=5.65,y = 3.4,label = "Density",rot = 90, fontsize = 7)
 dev.off()

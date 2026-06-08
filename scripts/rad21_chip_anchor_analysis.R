@@ -32,7 +32,7 @@ length(unique(queryHits(out)))/length(nha9_anchors)
 length(unique(queryHits(out_ctcf)))/length(ctcf_anchors)
 
 #create dataframe
-plot <- data.frame(loop_type = c("ctcf", "nha9"),
+plot <- data.frame(loop_type = c("CTCF", "NHA9"),
            rad21_occ = c(length(unique(queryHits(out_ctcf)))/length(ctcf_anchors),
                          length(unique(queryHits(out)))/length(nha9_anchors)))
 #plot 
@@ -58,8 +58,8 @@ nha9_bamcount <- bamCount(rad21_bam, nha9_anchors)
 ctcf_bamcount <- bamCount(rad21_bam, ctcf_anchors)
 
 plot2 <- rbind(data.frame(rad21 = nha9_bamcount,
-                          looptype = "nha9"), data.frame(rad21 = ctcf_bamcount,
-                                                         looptype = "ctcf"))
+                          looptype = "NHA9"), data.frame(rad21 = ctcf_bamcount,
+                                                         looptype = "CTCF"))
 
 rad21_dens_plot <- ggplot(plot2, aes(x = rad21, fill = looptype)) +
   geom_density(alpha = .5) + 

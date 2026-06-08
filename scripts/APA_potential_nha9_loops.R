@@ -56,14 +56,7 @@ dimnames(aggMats)
 parental <- apply(as.array(aggMats[,,c(5:8,13:16)]), c(1,2), sum, na.rm=TRUE) / length(regions |> removeShortPairs())
 nha9 <- apply(as.array(aggMats[,,c(1:4,9:12,17:20)]), c(1,2), sum, na.rm=TRUE) / length(regions |> removeShortPairs())
 
-library(plotgardener)
-pageCreate(showGuides = FALSE)
+wilcox.test(parental, nha9)
 
-scale <- c(min(parental,nha9), max(parental,nha9))
-
-parental_apa <- plotMatrix(parental, height = 1, width = 1, x = 2, y = 2, zrange = scale)
-plotMatrix(nha9, height = 1, width = 1, x = 2, y = 3.25, zrange = scale)
-annoHeatmapLegend(parental_apa, orientation = "h", height = .1, width = 1, 
-                  x = 2, y = 4.5)
-plotText("Parental", x = 1.5, y = 2.5)
-plotText("NHA9", x = 1.5, y = 3.75)
+saveRDS(parental, "data/APA_potentialNha9loop_parental.rds")
+saveRDS(nha9, "data/APA_potentialNha9loop_nha9.rds")

@@ -10,7 +10,7 @@ nha9 <- "data/hic/condition/output/MOPS_HCT_RAD21NHA9_Control_0h/MOPS_HCT_RAD21N
 nha9_auxin <- "data/hic/condition/output/MOPS_HCT_RAD21NHA9_5PhIAA_3h/MOPS_HCT_RAD21NHA9_5PhIAA_3h_inter_30.hic" 
 
 nha9_signal <- "data/processed/20231031_cnr/output/mergeSignal/MOPS_HCT116_RAD21_DMSO_3hr_NHA9.bw"
-ctcf_signal <- "data/processed/chip/rad21/output/mergeSignal/MOPS_HCT116_RAD21-degron_NHA9_RAD21.bw"
+rad21_signal <- "data/processed/chip/rad21/output/mergeSignal/MOPS_HCT116_RAD21-degron_NHA9_RAD21.bw"
 
 loop <- readRDS("data/nha9_loops.rds")[37]   
 
@@ -70,7 +70,7 @@ annoHeatmapLegend(
   height = p$height * 0.75,
   fontcolor = "black")
 
-plotSignal(params = p, 
+nha9_track <- plotSignal(params = p, 
            y = ".1b",
            data = nha9_signal,
            height = .25, 
@@ -79,14 +79,25 @@ plotSignal(params = p,
            label = "NHA9", 
            fontsize = 8)
 
-plotSignal(params = p, 
+rad21_track <- plotSignal(params = p, 
            y = ".1b",
-           data = ctcf_signal, 
+           data = rad21_signal, 
            height = .25, 
            linecolor = "darkblue",
            fill = "darkblue",
            label = "RAD21",
            fontsize = 8)
+
+plotText(paste0(max(readBigwig(nha9_signal, params = p)$score), "-"),  
+         x = as.numeric(nha9_track$x) + as.numeric(nha9_track$width) - .1,
+         y = as.numeric(nha9_track$y),
+         fontsize = 4)
+
+plotText(paste0(max(readBigwig(rad21_signal, params = p)$score), "-"),  
+         x = as.numeric(rad21_track$x) + as.numeric(nha9_track$width) - .1,
+         y = as.numeric(rad21_track$y),
+         fontsize = 4)
+
 
 plotGenes(
   params = p,
@@ -98,7 +109,7 @@ plotGenomeLabel(
   params = p,
   length = p$width,
   y = "0.1b",
-  scale = "Kb"
+  scale = "bp"
 )
 
 plotText("HCT116 + NHA9",
@@ -163,7 +174,7 @@ plotGG(
 )
 
 plotText(x= 6.5,y = 2.4,label = "Loop Size",just = "center", fontsize = 8)
-plotText(x=5.5,y = 1.2,label = "Hi-C Contact log2FC (Auxin/DMSO)",rot = 90, fontsize = 8)
+plotText(x=5.5,y = 1.2,label = "Hi-C Contact log2(Auxin/DMSO)",rot = 90, fontsize = 8)
 
  
 #plot D---- 
@@ -186,7 +197,7 @@ plotGG(
   width =2, height = 1.25, just = c("left", "top")
 )
 
-plotText(x=2.9,y = 3.25,label = "percent bound by rad21",rot = 90, fontsize = 8)
+plotText(x=2.9,y = 3.25,label = "Percent bound by RAD21",rot = 90, fontsize = 8)
 plotText(x= 4.25,y = 4.1,label = "Loop Type",just = "center", fontsize = 8)
 #plot E----
 

@@ -75,7 +75,7 @@ annoHeatmapLegend(
   height = p$height * 0.75,
   fontcolor = "black")
 
-plotSignal(params = p, 
+nha9_track <- plotSignal(params = p, 
            y = ".1b",
            data = nha9_signal,
            height = .25, 
@@ -84,7 +84,7 @@ plotSignal(params = p,
            label = "NHA9", 
            fontsize = 8)
 
-plotSignal(params = p, 
+ctcf_track <- plotSignal(params = p, 
            y = ".1b",
            data = ctcf_signal, 
            height = .25, 
@@ -92,6 +92,15 @@ plotSignal(params = p,
            fill = "darkblue",
            label = "CTCF",
            fontsize = 8)
+
+plotText(paste0(max(readBigwig(nha9_signal, params = p)$score), "-"),  
+         x = as.numeric(nha9_track$x) + as.numeric(nha9_track$width) - .1,
+         y = as.numeric(nha9_track$y),
+         fontsize = 4)
+plotText(paste0(round(max(readBigwig(ctcf_signal, params = p)$score), 0), "-"),  
+         x = as.numeric(ctcf_track$x) + as.numeric(ctcf_track$width) - .1,
+         y = as.numeric(ctcf_track$y),
+         fontsize = 4)
 
 plotGenes(
   params = p,
@@ -103,16 +112,16 @@ plotGenomeLabel(
   params = p,
   length = p$width,
   y = "0.1b",
-  scale = "Kb"
+  scale = "bp"
 )
 
-plotText("HCT116 + NHA9",
+plotText("+ CTCF",
          x = nha9_hic$x,
          y = nha9_hic$y, 
          just = c("top","left"),
          fontsize = 10)
 
-plotText("HCT116 + NHA9 + AUXIN",
+plotText("- CTCF",
          x = auxin_hic$x,
          y = auxin_hic$y, 
          just = c("top","left"),
@@ -144,50 +153,24 @@ plotText("DMSO", x = 3.15, y = .675, rot = 90, fontsize = 10, just = "center")
 plotText("AUXIN", x = 3.15, y = 1.575, rot = 90, fontsize = 10, just = "center")
 
 #plot C----
-# plotText("C", x= 5.5, y = .1, fontface = "bold")
-# # ma plot of nha9 vs ctcf loops
-# 
-# res_gg_ctcf <- readRDS("data/ctcfDegron_MAplot.rds")
-# ctcf_dens_plot <- readRDS("data/ctcfDegron_MAplot_density.rds")
-# 
-# 
-# plotGG(res_gg_ctcf, x = 5.75, y = .2, height = 2, width = 1.5, just = c("left", "top"))
-# 
-# plotGG(ctcf_dens_plot, x = 7.25, y = .2, height = 2, width = .25, just = c("left", "top"))
-# 
-# plotGG(
-#   plot = addYaxis(res_gg_ctcf, "scatter"),
-#   x = 5.6, y = .2,
-#   width =1.5, height = 2, just = c("left", "top")
-# )
-# 
-# plotGG(
-#   plot = addXaxis(res_gg_ctcf),
-#   x = 5.75, y = .35,
-#   width =1.5, height = 2, just = c("left", "top")
-# )
-# 
-# plotText(x= 6.5,y = 2.4,label = "mean of normalized counts",just = "center", fontsize = 8)
-# plotText(x=5.5,y = 1.2,label = "Hi-C Contact log2FC (Auxin/DMSO)",rot = 90, fontsize = 8)
-# 
-# plotText("CTCF Loops", x= 7, y = .2, fontsize = 6, fontcolor = "#619CFF")
-# plotText("NHA9 Loops", x= 7, y = .3, fontsize = 6, fontcolor = "#F8766D")
-
-#plot D----
 #images of cells DMSO vs AUXIN showing CTCF & NHA9 
 plotText("C", x= 3.1, y = 2.3, fontface = "bold")
-image_ctcf <- png::readPNG("data/CTCFdegron_auxin_images.png")
-plotRaster(image_ctcf, x =3.2, y = 2.3,
-           height = 1.5, width = 1, 
+image_dmso <- png::readPNG("data/ctcf_dmso_3hr_003_merged_scalebar.png")
+image_auxin <- png::readPNG("data/ctcf_auxin_3hr_003_merged_scalebar.png")
+plotRaster(image_dmso, x =3.3, y = 2.3,
+           height = .8, width = .8, 
            just = c("top", "left"))
 
-#plot E----
-#image quantification
-plotText("D", x= 4.3, y = 2.3, fontface = "bold")
-image_plot <- png::readPNG("data/ctcfDegron_entropy.png")
-plotRaster(image_plot, x =4.3, y = 2.3,
-           height = 1.5, width = 1, 
+plotRaster(image_auxin, x =3.3, y = 3.12,
+           height = .8, width = .8, 
            just = c("top", "left"))
-plotText("D", x= 4.3, y = 2.3, fontface = "bold")
+plotText("DMSO", x = 3.2, y = 2.7, rot = 90, just = "center", fontsize = 8)
+plotText("Auxin", x = 3.2, y = 3.52, rot = 90, just = "center", fontsize = 8)
+
+plotText("CTCF", x = 4, y = 2.35, just = "center", fontsize = 4, fontcolor = "green", fontface = "bold")
+plotText("NHA9", x = 4, y = 2.4, just = "center", fontsize = 4, fontcolor = "red", fontface = "bold")
+
+
+
 
 dev.off()

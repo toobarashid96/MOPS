@@ -4,6 +4,7 @@
 library(bamsignals)
 library(ggplot2)
 library(InteractionSet)
+library(plyranges)
 source("scripts/theme_pg.R")
 
 #enrichment for nha9 loops vs ctcf loops-----
@@ -83,3 +84,15 @@ saveRDS(h3k_wilcox, "data/wilcox_h3k27ac_enrich_nha9_vs_ctcf_anchors.RDS")
 nha9_wilcox <- wilcox.test(ctcf_nha9_density, nha9_nha9_density)
 nha9_wilcox$p.value
 saveRDS(nha9_wilcox, "data/wilcox_nha9_enrich_nha9_vs_ctcf_anchors.RDS")
+
+#percent overlap of H3K27ac with loop anchors 
+h3k27ac_peaks <- read_narrowpeaks("data/processed/20231031_cnr/output/peaks/MOPS_HCT116_CTCF_DMSO_3hr_H3K27ac_peaks.narrowPeak")
+
+nha9_ov <- findOverlaps(nha9_anchors, h3k27ac_peaks)
+ctcf_ov <- findOverlaps(ctcf_anchors, h3k27ac_peaks)
+
+length(unique(queryHits(nha9_ov)))/length(nha9_anchors)
+
+length(unique(queryHits(ctcf_ov)))/length(ctcf_anchors) 
+
+
